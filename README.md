@@ -12,9 +12,11 @@ These are public HTTPS APIs; **no The Graph token or other API key** is required
 
 ## APR semantics
 
-- **Orca**: 7d and 30d `yieldOverTvl`, annualized; the stricter of the two windows drives the gate and display.
-- **Raydium**: `week.apr` and `month.apr` (already annualized percentages in the API); minimum of the two drives the gate.
-- **PancakeSwap Solana**: **`week.apr`** and **`month.apr`** (total APR, fees + farm rewards); same logic as Raydium — **`min(week, month)`** gates and sorts, and volume comes from the binding window. If that window has farm **`rewardApr`**, an extra line is printed: `APR is …% fee + …% rewards`.
+Printed headers use **`7d`** / **`30d`** for every venue (Raydium/PancakeSwap bind on API `week` / `month`, shown as 7d/30d). All **APR** figures are **annualized** from that window.
+
+- **Orca**: 7d and 30d `yieldOverTvl`, annualized; the stricter window drives gate and display.
+- **Raydium**: `week.apr` and `month.apr`; minimum of the two drives the gate; shown as 7d/30d.
+- **PancakeSwap Solana**: `week.apr` / `month.apr` (total APR, fees + farm rewards), same min logic; farm pools get a trailing `Note: APR is …% fee + …% rewards`.
 
 ## Usage
 

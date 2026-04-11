@@ -5,7 +5,7 @@ pancakeswap_sol_api_base: "https://sol-explorer.pancakeswap.com/api"
 pool_provider: all
 apr_min: 10     # in %
 apr_max: 1000   # in %
-tvl_min: 10     # in kUSD
+tvl_min: 50     # in kUSD
 default_display_limit: 10
 include: 
   - "btc"

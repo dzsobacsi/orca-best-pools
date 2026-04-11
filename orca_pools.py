@@ -249,14 +249,23 @@ def _format_usd_amount(usd):
     return f"{u:,.2f} USD"
 
 
+def _period_label_for_print(week_or_month):
+    """
+    Harmonize headers: Orca uses 7d/30d; Raydium/PancakeSwap use week/month in data but
+    the same ~7d / ~30d windows, so print 7d / 30d for all.
+    """
+    if week_or_month == "week":
+        return "7d"
+    if week_or_month == "month":
+        return "30d"
+    return week_or_month
+
+
 def pool_print(p):
     wm = p['week_or_month']
-    if wm in ("week", "month"):
-        period_label = f"{wm}ly"
-        ann_note = ""
-    else:
-        period_label = wm
-        ann_note = " (ann.)" if wm in ("7d", "30d", "24h") else ""
+    period_label = _period_label_for_print(wm)
+    # Every provider’s APR here is already annualized (the “A” in APR).
+    ann_note = " (ann.)"
     print(f"""
     {p['pool']} - {p['platform']} - {period_label} stats → APR{ann_note}
     APR: {p['apr']:>14.0%}
