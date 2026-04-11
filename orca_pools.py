@@ -274,6 +274,8 @@ def pool_print(p):
     volume: {_format_usd_amount(p['volume']):>14}""")
     if p.get("pcs_apr_breakdown"):
         print(f"    Note: {p['pcs_apr_breakdown']}")
+    if p.get("kitten_apr_note"):
+        print(f"    Note: {p['kitten_apr_note']}")
 
     if args.verbose:
         print(f"    token A:      {p['tokenA']}")

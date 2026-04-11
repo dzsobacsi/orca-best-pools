@@ -1,7 +1,14 @@
 orca_api_base: "https://api.orca.so/v2/solana"
 raydium_api_base: "https://api-v3.raydium.io"
 pancakeswap_sol_api_base: "https://sol-explorer.pancakeswap.com/api"
-# all → orca + raydium + pancakeswap (default). Or a list, e.g. [orca, raydium]
+# KittenSwap (HyperEVM / chain id 999): Algebra analytics subgraph (Goldsky), same as app.kittenswap.finance
+kittenswap_subgraph_url: "https://api.goldsky.com/api/public/project_cmcxkn8h7pwwc01x30a5e6t39/subgraphs/cl-analytics-prod/v1.0.2/gn"
+kittenswap_pool_page_size: 500
+kittenswap_max_pool_pages: 30
+kittenswap_pool_day_batch_size: 40
+# Goldsky caps poolDayDatas ``first`` at 1000; larger values are rejected.
+kittenswap_pool_day_page_size: 1000
+# all → orca + raydium + pancakeswap + kittenswap (default). Use a YAML list to subset, e.g. [orca, raydium]
 pool_provider: all
 apr_min: 10     # in %
 apr_max: 1000   # in %
@@ -15,6 +22,7 @@ include:
   - "eth"
   - "eur"
   - "gold"
+  - "hype"
   - "inf"     # https://app.sanctum.so/infinity
   - "isc"     # https://isc.money/
   - "jlp"     # https://jup.ag/perps-earn
