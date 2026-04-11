@@ -25,7 +25,13 @@ def main():
     else:
         _log(f"Using tokens.csv (age {age:.1f} days, refresh if > 7 days)")
 
-    provider = (params.get("pool_provider") or "orca").strip().lower()
+    yaml_provider = (params.get("pool_provider") or "orca").strip().lower()
+    if args.pool_provider:
+        provider = args.pool_provider.strip().lower()
+        if provider != yaml_provider and not args.quiet:
+            _log(f"pool_provider: CLI {provider!r} (overrides YAML {yaml_provider!r})")
+    else:
+        provider = yaml_provider
     t0 = time.perf_counter()
     if provider in ("both", "all"):
         _log("Pool providers: Orca + Raydium")

@@ -29,6 +29,12 @@ def get_args(params):
                         help="Set the maximum number of pools to display")
     parser.add_argument("-q", "--quiet", action="store_true",
                         help="Suppress fetch/processing progress messages (stderr)")
+    parser.add_argument(
+        "-P", "--pool-provider",
+        choices=["orca", "raydium", "both", "all"],
+        default=None,
+        help="Which DEX(es) to query (overrides pool_provider in parameters.yaml if set)",
+    )
     return parser.parse_args()
 
 params = load_params()
