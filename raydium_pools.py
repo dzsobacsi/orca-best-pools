@@ -1,4 +1,4 @@
-#!./venv/bin/python
+#!/usr/bin/env python3
 # coding: utf-8
 
 from config import args, params, tokens

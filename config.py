@@ -27,6 +27,8 @@ def get_args(params):
     parser.add_argument("-d", "--display-limit", type=int, 
                         default=params['default_display_limit'],
                         help="Set the maximum number of pools to display")
+    parser.add_argument("-q", "--quiet", action="store_true",
+                        help="Suppress fetch/processing progress messages (stderr)")
     return parser.parse_args()
 
 params = load_params()
