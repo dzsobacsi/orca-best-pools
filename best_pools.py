@@ -9,6 +9,7 @@ from orca_pools import get_orca_pools, pool_print, my_key
 from raydium_pools import get_rayd_pools
 from pancakeswap_pools import get_pancakeswap_pools
 from hyperswap_pools import get_hyperswap_pools
+from meteora_pools import get_meteora_pools
 from tokenlist import token_list_age, get_tokenlist
 
 
@@ -22,6 +23,7 @@ _FETCHERS = {
     "raydium": ("Raydium", get_rayd_pools),
     "pancakeswap": ("PancakeSwap Solana", get_pancakeswap_pools),
     "hyperswap": ("HyperSwap", get_hyperswap_pools),
+    "meteora": ("Meteora", get_meteora_pools),
 }
 
 

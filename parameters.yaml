@@ -7,7 +7,15 @@ hyperswap_yields_url: "https://yields.llama.fi/pools"
 hyperswap_merkl_protocol_id: "hyperswap"
 # EVM 0x addresses treated like risk_include for Solana (bypass normal symbol gate when not -r)
 evm_risk_include: []
-# all → orca + raydium + pancakeswap + hyperswap (default). Or a list, e.g. [orca, raydium]
+# Meteora Data API (30 RPS DLMM, 10 RPS DAMM v2); pools use min(12h, 24h) fee_tvl_ratio + farm_apr
+meteora_dlmm_api_base: "https://dlmm.datapi.meteora.ag"
+meteora_damm_v2_api_base: "https://damm-v2.datapi.meteora.ag"
+meteora_enable_damm_v2: true
+# Optional; max 1000 per request
+meteora_page_size: 1000
+# Cap pages per Meteora API (DLMM and DAMM each); avoids huge scans when TVL early-stop never fires
+meteora_max_pages: 250
+# all → orca + raydium + pancakeswap + hyperswap + meteora (default). Or a list, e.g. [orca, raydium]
 pool_provider: all
 apr_min: 10     # in %
 apr_max: 1000   # in %
@@ -67,6 +75,7 @@ exclude:
   - "onlyblink"
   - "pisces"
   - "plink"
+  - "pumpcade"
   - "sobtc"
   - "soladog"
   - "solama"

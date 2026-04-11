@@ -2,8 +2,8 @@ import yaml
 import argparse
 import csv
 
-POOL_PROVIDER_IDS = frozenset({"orca", "raydium", "pancakeswap", "hyperswap"})
-DEFAULT_POOL_PROVIDERS = ["orca", "raydium", "pancakeswap", "hyperswap"]
+POOL_PROVIDER_IDS = frozenset({"orca", "raydium", "pancakeswap", "hyperswap", "meteora"})
+DEFAULT_POOL_PROVIDERS = ["orca", "raydium", "pancakeswap", "hyperswap", "meteora"]
 
 
 def normalize_pool_providers(raw):
@@ -11,8 +11,8 @@ def normalize_pool_providers(raw):
     Build an ordered list of provider ids from YAML or CLI.
 
     Accepts:
-      - None → all four (orca, raydium, pancakeswap, hyperswap)
-      - \"all\" → all four
+      - None → all five (orca, raydium, pancakeswap, hyperswap, meteora)
+      - \"all\" → all five
       - \"both\" (legacy) → orca + raydium
       - a single id, e.g. \"orca\"
       - comma-separated string, e.g. \"orca,raydium\"
@@ -72,7 +72,8 @@ def load_tokens(file_path='tokens.csv'):
 def get_args(params):
     parser = argparse.ArgumentParser(
         description=(
-            "Best Pools — Orca, Raydium, PancakeSwap Solana; HyperSwap (HyperEVM) via DeFi Llama yields"
+            "Best Pools — Orca, Raydium, PancakeSwap, Meteora (Solana); "
+            "HyperSwap (HyperEVM) via DeFi Llama yields"
         )
     )
     parser.add_argument("-v", "--verbose", action="store_true",
@@ -96,7 +97,7 @@ def get_args(params):
         default=None,
         metavar="NAMES",
         help=(
-            "Comma-separated providers (orca, raydium, pancakeswap, hyperswap) or 'all'. "
+            "Comma-separated providers (orca, raydium, pancakeswap, hyperswap, meteora) or 'all'. "
             "Overrides pool_provider in parameters.yaml."
         ),
     )

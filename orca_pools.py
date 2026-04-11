@@ -258,6 +258,8 @@ def _period_label_for_print(week_or_month):
         return "7d"
     if week_or_month == "month":
         return "30d"
+    if week_or_month in ("12h", "24h"):
+        return week_or_month
     return week_or_month
 
 
@@ -278,6 +280,8 @@ def pool_print(p):
     if args.verbose:
         print(f"    token A:      {p['tokenA']}")
         print(f"    token B:      {p['tokenB']}")
+        if p.get("meteora_bin_step") is not None:
+            print(f"    DLMM bin_step: {p['meteora_bin_step']}")
         addr = p.get("address") or ""
         if str(addr).startswith("llama:") or str(p.get("platform") or "").startswith(
             "HyperSwap"
