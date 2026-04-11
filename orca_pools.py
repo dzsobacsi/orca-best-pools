@@ -251,14 +251,20 @@ def _format_usd_amount(usd):
 
 def pool_print(p):
     wm = p['week_or_month']
-    period_label = f"{wm}ly" if wm in ('week', 'month') else wm
-    ann_note = " (ann.)" if wm in ("7d", "30d") else ""
-    print (f"""
+    if wm in ("week", "month"):
+        period_label = f"{wm}ly"
+        ann_note = ""
+    else:
+        period_label = wm
+        ann_note = " (ann.)" if wm in ("7d", "30d", "24h") else ""
+    print(f"""
     {p['pool']} - {p['platform']} - {period_label} stats → APR{ann_note}
     APR: {p['apr']:>14.0%}
     fee: {p['fee']:>14.2%}
     TVL: {_format_usd_amount(p['tvl']):>18}
     volume: {_format_usd_amount(p['volume']):>14}""")
+    if p.get("pcs_apr_breakdown"):
+        print(f"    Note: {p['pcs_apr_breakdown']}")
 
     if args.verbose:
         print(f"    token A:      {p['tokenA']}")

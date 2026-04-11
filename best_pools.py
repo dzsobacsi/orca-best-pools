@@ -4,15 +4,23 @@
 import sys
 import time
 
-from config import args, params
+from config import args, params, normalize_pool_providers
 from orca_pools import get_orca_pools, pool_print, my_key
 from raydium_pools import get_rayd_pools
+from pancakeswap_pools import get_pancakeswap_pools
 from tokenlist import token_list_age, get_tokenlist
 
 
 def _log(msg):
     if not args.quiet:
         print(msg, file=sys.stderr, flush=True)
+
+
+_FETCHERS = {
+    "orca": ("Orca", get_orca_pools),
+    "raydium": ("Raydium", get_rayd_pools),
+    "pancakeswap": ("PancakeSwap Solana", get_pancakeswap_pools),
+}
 
 
 def main():
@@ -25,30 +33,33 @@ def main():
     else:
         _log(f"Using tokens.csv (age {age:.1f} days, refresh if > 7 days)")
 
-    yaml_provider = (params.get("pool_provider") or "orca").strip().lower()
-    if args.pool_provider:
-        provider = args.pool_provider.strip().lower()
-        if provider != yaml_provider and not args.quiet:
-            _log(f"pool_provider: CLI {provider!r} (overrides YAML {yaml_provider!r})")
-    else:
-        provider = yaml_provider
+    yaml_raw = params.get("pool_provider")
+    spec = args.pool_provider if args.pool_provider is not None else yaml_raw
+    try:
+        providers = normalize_pool_providers(spec)
+    except ValueError as e:
+        print(f"pool_provider: {e}", file=sys.stderr)
+        sys.exit(1)
+
+    if args.pool_provider is not None and not args.quiet:
+        _log(f"pool_provider: CLI {args.pool_provider!r} (YAML had {yaml_raw!r})")
+    _log(f"Pool providers: {' + '.join(providers)}")
+
     t0 = time.perf_counter()
-    if provider in ("both", "all"):
-        _log("Pool providers: Orca + Raydium")
-        orca_list = get_orca_pools()
-        rayd_list = get_rayd_pools()
-        pools = orca_list + rayd_list
-        _log(f"Merged {len(orca_list)} Orca + {len(rayd_list)} Raydium → {len(pools)} pools")
-    elif provider == "raydium":
-        _log("Pool provider: Raydium (CLMM list-v2)")
-        pools = get_rayd_pools()
-    else:
-        _log("Pool provider: Orca")
-        pools = get_orca_pools()
+    pools = []
+    parts = []
+    for pid in providers:
+        label, fn = _FETCHERS[pid]
+        _log(f"Fetching {label} …")
+        chunk = fn()
+        pools.extend(chunk)
+        parts.append(f"{len(chunk)} {label.split()[0]}")
+
+    _log(f"Merged {' + '.join(parts)} → {len(pools)} pools")
     _log(f"Sorting {len(pools)} pools …")
     pools.sort(key=my_key(), reverse=True)
     shown = min(len(pools), args.display_limit)
-    for p in pools[:args.display_limit]:
+    for p in pools[: args.display_limit]:
         pool_print(p)
 
     _log(f"Displayed {shown} pool(s) in {time.perf_counter() - t0:.1f}s (limit -d {args.display_limit})")
@@ -58,6 +69,7 @@ def main():
             "parameters.yaml, or widen token include lists.",
             file=sys.stderr,
         )
+
 
 if __name__ == '__main__':
     main()

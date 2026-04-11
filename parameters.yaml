@@ -1,7 +1,8 @@
 orca_api_base: "https://api.orca.so/v2/solana"
 raydium_api_base: "https://api-v3.raydium.io"
-# orca | raydium | both
-pool_provider: both
+pancakeswap_sol_api_base: "https://sol-explorer.pancakeswap.com/api"
+# all → orca + raydium + pancakeswap (default). Or a list, e.g. [orca, raydium]
+pool_provider: all
 apr_min: 10     # in %
 apr_max: 1000   # in %
 tvl_min: 10     # in kUSD
