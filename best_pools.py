@@ -4,8 +4,9 @@
 import sys
 import time
 
-from config import args
+from config import args, params
 from orca_pools import get_orca_pools, pool_print, my_key
+from raydium_pools import get_rayd_pools
 from tokenlist import token_list_age, get_tokenlist
 
 
@@ -24,8 +25,20 @@ def main():
     else:
         _log(f"Using tokens.csv (age {age:.1f} days, refresh if > 7 days)")
 
+    provider = (params.get("pool_provider") or "orca").strip().lower()
     t0 = time.perf_counter()
-    pools = get_orca_pools()
+    if provider in ("both", "all"):
+        _log("Pool providers: Orca + Raydium")
+        orca_list = get_orca_pools()
+        rayd_list = get_rayd_pools()
+        pools = orca_list + rayd_list
+        _log(f"Merged {len(orca_list)} Orca + {len(rayd_list)} Raydium → {len(pools)} pools")
+    elif provider == "raydium":
+        _log("Pool provider: Raydium (CLMM list-v2)")
+        pools = get_rayd_pools()
+    else:
+        _log("Pool provider: Orca")
+        pools = get_orca_pools()
     _log(f"Sorting {len(pools)} pools …")
     pools.sort(key=my_key(), reverse=True)
     shown = min(len(pools), args.display_limit)

@@ -1,5 +1,7 @@
 orca_api_base: "https://api.orca.so/v2/solana"
-raydium_url: "https://api-v3.raydium.io/pools/info/list?poolType=concentrated&poolSortField=default&sortType=desc&pageSize=1000&page=1"
+raydium_api_base: "https://api-v3.raydium.io"
+# orca | raydium | both
+pool_provider: both
 apr_min: 10     # in %
 apr_max: 1000   # in %
 tvl_min: 10     # in kUSD
