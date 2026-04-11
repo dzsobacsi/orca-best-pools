@@ -278,7 +278,17 @@ def pool_print(p):
     if args.verbose:
         print(f"    token A:      {p['tokenA']}")
         print(f"    token B:      {p['tokenB']}")
-        print(f"    pool address: {p['address']}")
+        addr = p.get("address") or ""
+        if str(addr).startswith("llama:") or str(p.get("platform") or "").startswith(
+            "HyperSwap"
+        ):
+            lid = str(addr).split(":", 1)[-1] if addr else ""
+            print(
+                f"    pool address: (no on-chain pool id in source) "
+                f"EVM tokens above; Llama yields id: {lid or 'n/a'}"
+            )
+        else:
+            print(f"    pool address: {p['address']}")
 
 
 def my_key():

@@ -1,7 +1,13 @@
 orca_api_base: "https://api.orca.so/v2/solana"
 raydium_api_base: "https://api-v3.raydium.io"
 pancakeswap_sol_api_base: "https://sol-explorer.pancakeswap.com/api"
-# all → orca + raydium + pancakeswap (default). Or a list, e.g. [orca, raydium]
+# DeFi Llama yields (HyperSwap V2/V3 on HyperEVM; Llama chain label: Hyperliquid L1)
+hyperswap_yields_url: "https://yields.llama.fi/pools"
+# Merkl LIVE campaigns (xSWAP rewards); merged by token pair + fee tier from Llama poolMeta
+hyperswap_merkl_protocol_id: "hyperswap"
+# EVM 0x addresses treated like risk_include for Solana (bypass normal symbol gate when not -r)
+evm_risk_include: []
+# all → orca + raydium + pancakeswap + hyperswap (default). Or a list, e.g. [orca, raydium]
 pool_provider: all
 apr_min: 10     # in %
 apr_max: 1000   # in %
@@ -15,6 +21,7 @@ include:
   - "eth"
   - "eur"
   - "gold"
+  - "hype"
   - "inf"     # https://app.sanctum.so/infinity
   - "isc"     # https://isc.money/
   - "jlp"     # https://jup.ag/perps-earn
