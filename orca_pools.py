@@ -66,8 +66,8 @@ def _fetch_json_with_retry(url, req_params, max_retries=6):
 def fetch_all_orca_pools_v2():
     base = params["orca_api_base"].rstrip("/")
     url = f"{base}/pools"
-    # Match v1 behavior: fetch the full pool set and apply TVL in isgood_pool_orca.
-    # Server-side minTvl would skip many pools (e.g. high APR, lower TVL) and shrink the universe.
+    # Orca minTvl is in USDC; parameters.yaml tvl_min is kUSD (e.g. 10 → $10k).
+    min_tvl_usdc = 0 if args.disable_tvl_limit else int(params["tvl_min"] * 1000)
 
     base_q = {
         "stats": "7d,30d",
@@ -75,8 +75,11 @@ def fetch_all_orca_pools_v2():
         "sortBy": "tvl",
         "sortDirection": "desc",
     }
+    if min_tvl_usdc > 0:
+        base_q["minTvl"] = min_tvl_usdc
 
-    _log(f"Fetching Orca pools: GET {url} (stats=7d,30d, size={base_q['size']} per page) …")
+    extra = f", minTvl={min_tvl_usdc}" if min_tvl_usdc > 0 else ""
+    _log(f"Fetching Orca pools: GET {url} (stats=7d,30d, size={base_q['size']}{extra}) …")
     t0 = time.perf_counter()
     out = []
     next_cursor = None
